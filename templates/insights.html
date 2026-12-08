@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Model Lab{% endblock %}
+{% block body %}
+<h2>Model lab <small>synthetic data, held-out test set</small></h2>
+<section class="grid four">
+  <div class="card reveal"><small>Best model</small><h3>{{ m.best }}</h3><small>picked by cross-validation</small></div>
+  <div class="card reveal"><small>ROC AUC</small><strong>{{ '%.3f'|format(m.test.auc) }}</strong></div>
+  <div class="card reveal"><small>Defaulters caught</small><strong>{{ '%.1f'|format(m.test.recall) }}%</strong><small>at a {{ (m.threshold*100)|round|int }}% cut-off</small></div>
+  <div class="card reveal"><small>Flags that were right</small><strong>{{ '%.1f'|format(m.test.precision) }}%</strong><small>accuracy {{ '%.1f'|format(m.test.accuracy) }}% (always "repay": {{ '%.1f'|format(m.test.baseline) }}%)</small></div>
+</section>
+<div class="card scroll reveal"><h3>Model comparison</h3>
+  <table><tr><th>Model</th><th>CV AUC</th><th>Test AUC</th><th>PR AUC</th><th>Brier (lower is better)</th></tr>
+  {% for r in m.models %}<tr><td>{{ r.name }}{% if r.name == m.best %} ★{% endif %}</td><td>{{ '%.3f'|format(r.cv_auc) }}</td><td>{{ '%.3f'|format(r.test_auc) }}</td><td>{{ '%.3f'|format(r.pr_auc) }}</td><td>{{ '%.3f'|format(r.brier) }}</td></tr>{% endfor %}
+  </table></div>
+<br>
+<section class="grid two">
+  <div class="card reveal"><h3>ROC curves</h3>
+    {% set colors = ['#31d0aa','#6c8cff','#ffbf47','#ff6b7a','#c58cff','#4fc3f7'] %}
+    <svg viewBox="-4 -4 108 108" class="roc" role="img" aria-label="ROC curves of all models">
+      <path d="M0 0V100H100" class="axis"/><path d="M0 100L100 0" class="axis" stroke-dasharray="3"/>
+      {% for r in m.models %}<polyline stroke="{{ colors[loop.index0] }}" points="{% for x, y in r.roc %}{{ x*100 }},{{ 100 - y*100 }} {% endfor %}"/>{% endfor %}
+    </svg>
+    <p><small>Left to right: false alarm rate. Bottom to top: defaulters caught.</small></p>
+    {% for r in m.models %}<span class="key"><i style="background:{{ colors[loop.index0] }}"></i>{{ r.name }}</span>{% endfor %}
+  </div>
+  <div class="card reveal"><h3>Threshold simulator</h3>
+    <p>Flag as risky when default probability is at least <b id="tValue"></b></p>
+    <input type="range" id="threshold" min="0" max="{{ m.thresholds|length - 1 }}" value="{{ ((m.threshold - 0.05)*100)|round|int }}" aria-label="Decision threshold">
+    <table><tr><th></th><th>Flagged</th><th>Not flagged</th></tr>
+      <tr><th>Defaulted</th><td id="tp"></td><td id="fn"></td></tr>
+      <tr><th>Repaid</th><td id="fp"></td><td id="tn"></td></tr></table>
+    <p id="tSummary"></p><p><small>Cost assumes one missed default = 5 false alarms.</small></p>
+    <script type="application/json" id="thresholdData">{{ m.thresholds|tojson }}</script>
+  </div>
+</section>
+<section class="grid two">
+  <div class="card reveal"><h3>Feature importance</h3>
+    {% set top = m.importance[0][1] or 1 %}
+    {% for name, v in m.importance %}<div class="bar"><span>{{ name|replace('_',' ')|replace('foir','EMI / income')|capitalize }}</span><span>{{ '%.3f'|format(v) }}</span><i style="--w:{{ v / top * 100 }}%"></i></div>{% endfor %}
+    <small>Drop in AUC when the column is shuffled.</small>
+  </div>
+  <div class="card scroll reveal"><h3>Applicant groups (K-Means)</h3>
+    <table><tr><th>Group</th><th>People</th><th>Default rate</th><th>Median score</th><th>EMI / income</th></tr>
+    {% for s in m.segments|sort(attribute='default_rate') %}<tr><td>{{ s.name }}</td><td>{{ s.size }}</td><td>{{ '%.1f'|format(s.default_rate) }}%</td><td>{{ s.score|round|int }}</td><td>{{ s.foir|round|int }}%</td></tr>{% endfor %}
+    </table>
+  </div>
+</section>
+{% endblock %}

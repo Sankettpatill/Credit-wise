@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Score Analyzer{% endblock %}
+{% block body %}
+<h2>Credit score analyzer <small>move the sliders to simulate</small></h2>
+<div class="grid two">
+  <form id="scoreForm" class="card">
+    {% for name, label, value, high in [
+      ('on_time','Payments made on time (%)',95,100), ('late_payments','Late payments (last 2 years)',1,12),
+      ('utilisation','Card limit used (%)',45,100), ('credit_age','Credit history (years)',4,25),
+      ('secured_loans','Secured loans (home, car)',1,5), ('unsecured_accounts','Cards and personal loans',2,10),
+      ('enquiries','New applications (last 6 months)',2,10)] %}
+      <label class="slider">{{ label }} <output>{{ value }}</output>
+        <input type="range" name="{{ name }}" min="0" max="{{ high }}" value="{{ value }}"></label>
+    {% endfor %}
+    <p class="error" role="alert"></p>
+  </form>
+  <div class="card result">
+    <svg viewBox="0 0 200 115" class="meter" aria-hidden="true">
+      <path d="M15 100 A85 85 0 0 1 185 100" class="track"/>
+      <path d="M15 100 A85 85 0 0 1 185 100" class="fill" id="arc" pathLength="100"/>
+    </svg>
+    <div class="score"><strong id="score">300</strong><span id="rating"></span></div>
+    <h4>What shapes your score</h4>
+    <div id="parts"></div>
+    <h4>Your improvement plan</h4>
+    <ul id="tips"></ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Loan Check{% endblock %}
+{% block body %}
+<h2>Loan default check</h2>
+<div class="grid two">
+  <form id="loanForm" class="card">
+    <div class="fields">
+    {% for name, label, value, step in [
+      ('age','Age',30,1), ('income','Monthly income (₹)',60000,1000), ('existing_emi','Current EMIs per month (₹)',5000,500),
+      ('loan_amount','Loan amount (₹)',500000,10000), ('rate','Interest rate (% a year)',11.5,0.1), ('tenure','Tenure (months)',60,1),
+      ('employment_years','Years employed',5,0.5), ('credit_score','Credit score (300–900)',740,1), ('late_payments','Late payments (last 2 years)',0,1)] %}
+      <label>{{ label }}<input type="number" name="{{ name }}" value="{{ value }}" step="any" required></label>
+    {% endfor %}
+      <label>Employment type<select name="employment_type"><option>Salaried</option><option>Self-employed</option></select></label>
+      <label>Home<select name="home_ownership"><option>Owned</option><option>Rented</option></select></label>
+    </div>
+    <button class="btn" type="submit">Predict risk</button>
+    <p class="error" role="alert"></p>
+  </form>
+  <div class="card result" id="loanResult">
+    <div class="gauge" id="gauge"><div><strong id="prob">–</strong><small>default risk</small></div></div>
+    <h3 id="decision">Fill the form and press Predict</h3>
+    <div class="stats">
+      <div><small>Monthly EMI</small><b id="emi">–</b></div>
+      <div><small>EMI / income</small><b id="foir">–</b></div>
+      <div><small>Total interest</small><b id="interest">–</b></div>
+    </div>
+    <p id="segment"></p>
+    <h4>Why? <small>(approximate effect compared with a typical value)</small></h4>
+    <ul id="factors"></ul>
+    <h4>Path to approval</h4>
+    <ul id="suggestions"></ul>
+    <h4>Second opinions <small>every model on your details</small></h4>
+    <div id="allModels"></div>
+    <button class="btn ghost" type="button" onclick="window.print()">Save report as PDF</button>
+  </div>
+</div>
+<div class="card"><h3>Your recent checks <small>saved only in this browser</small></h3>
+  <ul id="history"></ul><button class="btn ghost" type="button" id="clearHistory">Clear history</button></div>
+{% endblock %}

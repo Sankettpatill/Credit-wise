@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Bulk Check{% endblock %}
+{% block body %}
+<h2>Bulk applicant check</h2>
+<form id="batchForm" class="card">
+  <p>Upload a CSV (up to 5,000 rows, 1 MB). <a class="good" href="/sample.csv">Download a sample file</a>. Do not upload real customer data to a demo site.</p>
+  <input type="file" name="file" accept=".csv" required>
+  <button class="btn" type="submit">Score all</button>
+  <p class="error" role="alert"></p>
+</form>
+<div class="card scroll" id="batchResult" hidden>
+  <h3 id="summary"></h3>
+  <button class="btn ghost" type="button" id="download">Download results</button>
+  <p>Showing up to 200 rows. The download has all of them.</p>
+  <table><thead><tr><th>Row</th><th>Risk</th><th>EMI / income</th><th>Band</th><th>Decision</th></tr></thead><tbody id="batchRows"></tbody></table>
+</div>
+{% endblock %}

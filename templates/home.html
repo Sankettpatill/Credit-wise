@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<section class="hero">
+  <h1>Know your credit risk <em>before the bank does</em></h1>
+  <p>Check loan default risk, understand your credit score and see how to improve it, in three simple steps.</p>
+  <a class="btn" href="/predict">Check my loan</a>
+  <a class="btn ghost" href="/score">Analyze my score</a>
+</section>
+<section class="grid three">
+  <a class="card reveal" href="/predict"><b>01</b><h3>Loan default prediction</h3><p>Risk percentage, EMI, EMI burden and the reasons behind the result.</p></a>
+  <a class="card reveal" href="/score"><b>02</b><h3>Credit score analyzer</h3><p>Live 300–900 estimate with a what-if simulator and an improvement plan.</p></a>
+  <a class="card reveal" href="/emi"><b>03</b><h3>EMI planner</h3><p>See how each year splits between principal and interest.</p></a>
+  <a class="card reveal" href="/batch"><b>04</b><h3>Bulk check</h3><p>Upload a CSV, score every applicant and download the results.</p></a>
+  <a class="card reveal" href="/insights"><b>05</b><h3>Model lab</h3><p>Six models compared, ROC curves and a threshold simulator.</p></a>
+  <a class="card reveal" href="/predict"><b>06</b><h3>Path to approval</h3><p>See which changes would lower your risk the most.</p></a>
+</section>
+{% endblock %}

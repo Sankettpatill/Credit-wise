@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}EMI Planner{% endblock %}
+{% block body %}
+<h2>EMI planner</h2>
+<div class="grid two">
+  <form id="emiForm" class="card">
+    <label class="slider">Loan amount <output></output><input type="range" name="amount" min="50000" max="10000000" step="50000" value="1000000"></label>
+    <label class="slider">Interest rate (% a year) <output></output><input type="range" name="rate" min="0" max="24" step="0.1" value="10.5"></label>
+    <label class="slider">Years <output></output><input type="range" name="years" min="1" max="30" value="5"></label>
+    <div class="stats">
+      <div><small>Monthly EMI</small><b id="monthly"></b></div>
+      <div><small>Total interest</small><b id="interestTotal"></b></div>
+      <div><small>Total payment</small><b id="payTotal"></b></div>
+    </div>
+  </form>
+  <div class="card"><h3>Year by year <small>bar shows the principal share</small></h3><div id="schedule"></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditWise · {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <nav>
+    <a class="logo" href="/">Credit<span>Wise</span></a>
+    <div>
+      {% for path, name in [('/', 'Home'), ('/predict', 'Loan Check'), ('/score', 'Score Analyzer'), ('/emi', 'EMI Planner'), ('/batch', 'Bulk Check'), ('/insights', 'Model Lab')] %}
+      <a href="{{ path }}" class="{{ 'active' if request.path == path }}">{{ name }}</a>
+      {% endfor %}
+      <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+    </div>
+  </nav>
+  <main>{% block body %}{% endblock %}</main>
+  <footer>Educational project. Trained on synthetic data. Not official CIBIL data and not financial advice.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
